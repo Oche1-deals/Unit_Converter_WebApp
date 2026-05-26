@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Length Converter</title>
+</head>
+<body>
+
+<h1>Length Converter</h1>
+
+<form method="post" action="/length">
+
+    <label>Value:</label>
+    <input type="number" step="any" name="value" th:value="${value}">
+
+    <br><br>
+
+    <label>From:</label>
+    <select name="fromUnit">
+        <option value="millimeter"
+                th:selected="${fromUnit == 'millimeter'}">
+            Millimeter
+        </option>
+
+        <option value="centimeter"
+                th:selected="${fromUnit == 'centimeter'}">
+            Centimeter
+        </option>
+
+        <option value="meter"
+                th:selected="${fromUnit == 'meter'}">
+            Meter
+        </option>
+
+        <option value="kilometer"
+                th:selected="${fromUnit == 'kilometer'}">
+            Kilometer
+        </option>
+
+        <option value="inch"
+                th:selected="${fromUnit == 'inch'}">
+            Inch
+        </option>
+
+        <option value="foot"
+                th:selected="${fromUnit == 'foot'}">
+            Foot
+        </option>
+
+        <option value="yard"
+                th:selected="${fromUnit == 'yard'}">
+            Yard
+        </option>
+
+        <option value="mile"
+                th:selected="${fromUnit == 'mile'}">
+            Mile
+        </option>
+    </select>
+
+    <br><br>
+
+    <label>To:</label>
+    <select name="toUnit">
+        <option value="millimeter"
+                th:selected="${toUnit == 'millimeter'}">
+            Millimeter
+        </option>
+
+        <option value="centimeter"
+                th:selected="${toUnit == 'centimeter'}">
+            Centimeter
+        </option>
+
+        <option value="meter"
+                th:selected="${toUnit == 'meter'}">
+            Meter
+        </option>
+
+        <option value="kilometer"
+                th:selected="${toUnit == 'kilometer'}">
+            Kilometer
+        </option>
+
+        <option value="inch"
+                th:selected="${toUnit == 'inch'}">
+            Inch
+        </option>
+
+        <option value="foot"
+                th:selected="${toUnit == 'foot'}">
+            Foot
+        </option>
+
+        <option value="yard"
+                th:selected="${toUnit == 'yard'}">
+            Yard
+        </option>
+
+        <option value="mile"
+                th:selected="${toUnit == 'mile'}">
+            Mile
+        </option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Convert</button>
+
+</form>
+
+    <h2 th:if="${result != null}">
+    Result: <span th:text="${result}"></span>
+        </h2>
+
+</body>
+</html>

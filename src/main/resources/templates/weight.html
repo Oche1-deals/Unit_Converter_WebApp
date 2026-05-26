@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Weight Converter</title>
+</head>
+<body>
+
+<h1>Weight Converter</h1>
+
+<form method="post" action="/weight">
+
+    <label>Value:</label>
+    <input type="number" step="any" name="value" th:value="${value}">
+
+    <br><br>
+
+    <label>From:</label>
+    <select name="fromUnit">
+        <option value="milligram" th:selected="${fromUnit == 'milligram'}">Milligram</option>
+        <option value="gram" th:selected="${fromUnit == 'gram'}">Gram</option>
+        <option value="kilogram" th:selected="${fromUnit == 'kilogram'}">Kilogram</option>
+        <option value="ounce" th:selected="${fromUnit == 'ounce'}">Ounce</option>
+        <option value="pound" th:selected="${fromUnit == 'pound'}">Pound</option>
+    </select>
+
+    <br><br>
+
+    <label>To:</label>
+    <select name="toUnit">
+        <option value="milligram" th:selected="${toUnit == 'milligram'}">Milligram</option>
+        <option value="gram" th:selected="${toUnit == 'gram'}">Gram</option>
+        <option value="kilogram" th:selected="${toUnit == 'kilogram'}">Kilogram</option>
+        <option value="ounce" th:selected="${toUnit == 'ounce'}">Ounce</option>
+        <option value="pound" th:selected="${toUnit == 'pound'}">Pound</option>
+    </select>
+
+    <br><br>
+
+    <button type="submit">Convert</button>
+</form>
+
+<h2 th:if="${result != null}">
+    Result: <span th:text="${result}"></span>
+</h2>
+
+</body>
+</html>
